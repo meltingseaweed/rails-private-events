@@ -1,0 +1,9 @@
+<h1>Create a new event</h1>
+
+<%= form_with model: @event do |form| %>
+        <div>
+            <%= label_tag(:date, "Choose the date of your event:") %>
+            <%= form.date_field :event_date, placeholder: "yyyy-mm-dd" %><br>
+            <%= form.submit "Submit" %>
+        </div>
+    <% end %>
