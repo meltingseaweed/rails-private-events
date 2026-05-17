@@ -1,6 +1,15 @@
 <h1>Welcome to the Events page</h1>
-
 <%= link_to "login", new_user_session_path %>
 <%= link_to "sign-up", new_user_registration_path %><br>
+
+<h2>List of upcoming events:</h2>
+<% if @events.any? %>
+    <% @events.each do |event| %>
+        <ul>
+            <p>Event on <%= event.event_date %> (<%=link_to "view this event", event_path(event)%>)</p>
+        </ul>
+    <% end %>
+<% end %>
+
 <%= link_to "create an event", new_event_path%>
 
