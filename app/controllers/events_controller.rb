@@ -2,12 +2,12 @@ class EventsController < ApplicationController
   def index
   end
   def new
-    @events = Event.new
+    @created_events = Event.new
   end
 
   def create
-    @events = current_user.events.build(event_params)
-    if @events.save!
+    @created_events = current_user.created_events.build(event_params)
+    if @created_events.save!
       redirect_to root_path, notice: "Even created successfully"
     else
       render :new, status: :unprocessable_entity
