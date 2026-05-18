@@ -1,5 +1,6 @@
 class EventattendingsController < ApplicationController
   def create
+    # @event = Event.find(params[:event])
     @eventattending = current_user.attended_events.build(eventattending_params)
 
     if @eventattending.save!
@@ -13,6 +14,6 @@ class EventattendingsController < ApplicationController
 
   private
   def eventattending_params
-    params.expect(eventattending: [ :event_attend_id, :attend_event_id ])
+    params.expect(eventattending: [ :event_attend, :attend_events ])
   end
 end
